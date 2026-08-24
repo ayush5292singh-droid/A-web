@@ -1,0 +1,5502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+
+<meta name="theme-color" content="#07110d">
+
+<title>Finora — Smart Money</title>
+
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+<style>
+
+*{
+ box-sizing:border-box;
+ -webkit-tap-highlight-color:transparent
+}
+
+:root{
+ --bg:#07100c;
+ --surface:#0d1813;
+ --surface2:#122119;
+ --surface3:#182b21;
+
+ --primary:#48ee91;
+ --primary-dark:#1cb96a;
+
+ --text:#f5fff8;
+ --muted:#82978d;
+
+ --danger:#ff6672;
+ --warning:#ffd166;
+ --blue:#6daaff;
+
+ --border:rgba(255,255,255,.065);
+}
+
+html,body{
+ margin:0;
+ padding:0;
+ background:#020604;
+ color:var(--text);
+ font-family:
+ -apple-system,
+ BlinkMacSystemFont,
+ "SF Pro Display",
+ "Segoe UI",
+ Arial,sans-serif;
+}
+
+body{
+ overflow-x:hidden;
+}
+
+button,input,select,textarea{
+ font:inherit;
+}
+
+button{
+ cursor:pointer;
+}
+
+.app{
+ width:100%;
+ max-width:720px;
+ min-height:100vh;
+ margin:auto;
+ background:var(--bg);
+ padding-bottom:105px;
+}
+
+/* HEADER */
+
+.topbar{
+ height:70px;
+ padding:13px 17px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ position:sticky;
+ top:0;
+ z-index:20;
+ background:rgba(7,16,12,.88);
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid var(--border);
+}
+
+.logoArea{
+ display:flex;
+ align-items:center;
+ gap:11px;
+}
+
+.logo{
+ width:43px;
+ height:43px;
+ border-radius:14px;
+
+ display:grid;
+ place-items:center;
+
+ background:
+ linear-gradient(145deg,#58f29a,#0b8c4c);
+
+ color:#041009;
+
+ font-size:22px;
+ font-weight:1000;
+
+ box-shadow:
+ 0 8px 25px rgba(72,238,145,.16);
+}
+
+.brandTitle{
+ font-weight:900;
+ font-size:17px;
+ letter-spacing:-.4px;
+}
+
+.brandSub{
+ color:var(--muted);
+ font-size:8px;
+ letter-spacing:1.4px;
+ margin-top:2px;
+}
+
+.headerButton{
+ width:39px;
+ height:39px;
+ border:1px solid var(--border);
+ border-radius:13px;
+ background:var(--surface);
+ color:white;
+}
+
+/* PAGES */
+
+.page{
+ padding:18px 16px;
+ animation:pageIn .25s ease;
+}
+
+@keyframes pageIn{
+ from{
+  opacity:0;
+  transform:translateY(7px)
+ }
+ to{
+  opacity:1;
+  transform:none
+ }
+}
+
+.greeting{
+ color:var(--muted);
+ font-size:11px;
+}
+
+.pageTitle{
+ font-size:29px;
+ font-weight:950;
+ letter-spacing:-1px;
+ margin-top:2px;
+}
+
+.pageSubtitle{
+ color:var(--muted);
+ font-size:10px;
+ margin-top:5px;
+}
+
+/* MAIN MONEY */
+
+.moneyHero{
+ margin-top:19px;
+ border-radius:30px;
+ padding:22px;
+
+ background:
+ radial-gradient(
+  circle at 85% 15%,
+  rgba(72,238,145,.22),
+  transparent 30%
+ ),
+ linear-gradient(
+  145deg,
+  #10271b,
+  #09140f
+ );
+
+ border:1px solid rgba(72,238,145,.12);
+
+ position:relative;
+ overflow:hidden;
+}
+
+.moneyHero:after{
+ content:"";
+ position:absolute;
+ width:180px;
+ height:180px;
+ right:-100px;
+ bottom:-100px;
+ border-radius:50%;
+ border:1px solid rgba(72,238,145,.08);
+}
+
+.heroLabel{
+ color:#87a596;
+ font-size:9px;
+ letter-spacing:1px;
+}
+
+.heroMoney{
+ font-size:39px;
+ font-weight:950;
+ letter-spacing:-1.7px;
+ margin-top:5px;
+}
+
+.heroRow{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-top:21px;
+}
+
+.health{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+
+.healthCircle{
+ width:46px;
+ height:46px;
+ border-radius:50%;
+
+ background:
+ conic-gradient(
+ var(--primary) var(--score),
+ #1b3026 0
+ );
+
+ display:grid;
+ place-items:center;
+
+ position:relative;
+}
+
+.healthCircle:after{
+ content:"";
+ position:absolute;
+ width:36px;
+ height:36px;
+ background:#0c1b13;
+ border-radius:50%;
+}
+
+.healthCircle b{
+ position:relative;
+ z-index:2;
+ font-size:11px;
+}
+
+.healthText strong{
+ display:block;
+ font-size:11px;
+}
+
+.healthText span{
+ display:block;
+ color:var(--muted);
+ font-size:8px;
+ margin-top:3px;
+}
+
+/* QUICK ACTIONS */
+
+.quickActions{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:8px;
+ margin-top:18px;
+}
+
+.quick{
+ border:1px solid var(--border);
+ background:rgba(255,255,255,.045);
+ color:white;
+ border-radius:16px;
+ padding:11px 3px;
+ font-size:8px;
+ font-weight:800;
+}
+
+.quickIcon{
+ display:block;
+ font-size:19px;
+ margin-bottom:5px;
+}
+
+.quick.primary{
+ background:var(--primary);
+ color:#031009;
+}
+
+/* STAT STRIP */
+
+.stats{
+ display:grid;
+ grid-template-columns:1fr 1fr 1fr;
+ gap:8px;
+ margin-top:10px;
+}
+
+.stat{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:13px;
+}
+
+.statLabel{
+ color:var(--muted);
+ font-size:8px;
+}
+
+.statValue{
+ display:block;
+ margin-top:6px;
+ font-size:13px;
+ font-weight:900;
+}
+
+/* SECTION */
+
+.section{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin:24px 2px 10px;
+}
+
+.sectionTitle{
+ font-size:15px;
+ font-weight:900;
+}
+
+.sectionAction{
+ border:0;
+ background:none;
+ color:var(--primary);
+ font-size:9px;
+ font-weight:800;
+}
+
+/* INSIGHT */
+
+.insight{
+ border:1px solid rgba(72,238,145,.1);
+ border-radius:20px;
+ padding:16px;
+
+ background:
+ linear-gradient(
+  145deg,
+  rgba(72,238,145,.09),
+  rgba(255,255,255,.02)
+ );
+}
+
+.insightTop{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+
+.insightIcon{
+ width:39px;
+ height:39px;
+ border-radius:13px;
+ display:grid;
+ place-items:center;
+ background:#173325;
+ font-size:18px;
+}
+
+.insightTitle{
+ font-size:11px;
+ font-weight:900;
+}
+
+.insightSmall{
+ color:var(--muted);
+ font-size:8px;
+ margin-top:3px;
+}
+
+.insight p{
+ font-size:10px;
+ line-height:1.6;
+ color:#c8d8cf;
+}
+
+/* SPENDING GRAPH */
+
+.chartCard{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:21px;
+ padding:15px;
+}
+
+.chart{
+ height:160px;
+ display:flex;
+ align-items:flex-end;
+ gap:7px;
+ padding:12px 2px 20px;
+}
+
+.chartColumn{
+ flex:1;
+ height:130px;
+ display:flex;
+ align-items:flex-end;
+ justify-content:center;
+ position:relative;
+}
+
+.chartBar{
+ width:65%;
+ max-width:28px;
+ border-radius:8px 8px 4px 4px;
+ background:
+ linear-gradient(
+  to top,
+  var(--primary-dark),
+  var(--primary)
+ );
+ min-height:3px;
+}
+
+.chartLabel{
+ position:absolute;
+ bottom:-18px;
+ font-size:7px;
+ color:var(--muted);
+}
+
+/* TRANSACTION */
+
+.transactionCard{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:21px;
+ padding:6px 15px;
+}
+
+.transaction{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ padding:12px 0;
+ border-bottom:1px solid var(--border);
+}
+
+.transaction:last-child{
+ border-bottom:0;
+}
+
+.transactionIcon{
+ width:42px;
+ height:42px;
+ flex-shrink:0;
+ border-radius:14px;
+ background:var(--surface3);
+ display:grid;
+ place-items:center;
+ font-size:18px;
+}
+
+.transactionInfo{
+ flex:1;
+ min-width:0;
+}
+
+.transactionName{
+ font-size:11px;
+ font-weight:850;
+ white-space:nowrap;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+
+.transactionMeta{
+ color:var(--muted);
+ font-size:8px;
+ margin-top:4px;
+}
+
+.transactionAmount{
+ font-size:10px;
+ font-weight:950;
+}
+
+.deleteButton{
+ border:0;
+ background:none;
+ color:#60736a;
+ font-size:17px;
+}
+
+/* GOAL */
+
+.goal{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:21px;
+ padding:16px;
+ margin-top:10px;
+}
+
+.goalTop{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+
+.goalIcon{
+ width:43px;
+ height:43px;
+ border-radius:14px;
+ display:grid;
+ place-items:center;
+ background:var(--surface3);
+ font-size:19px;
+}
+
+.goalInfo{
+ flex:1;
+}
+
+.goalName{
+ font-size:11px;
+ font-weight:900;
+}
+
+.goalAmount{
+ color:var(--muted);
+ font-size:8px;
+ margin-top:3px;
+}
+
+.goalPercent{
+ color:var(--primary);
+ font-size:12px;
+ font-weight:900;
+}
+
+.progress{
+ height:7px;
+ background:#1a2c23;
+ border-radius:20px;
+ overflow:hidden;
+ margin-top:13px;
+}
+
+.progressBar{
+ height:100%;
+ border-radius:20px;
+ background:linear-gradient(
+  90deg,
+  var(--primary-dark),
+  var(--primary)
+ );
+ transition:width .5s ease;
+}
+
+/* LOAN */
+
+.loanCard{
+ background:
+ linear-gradient(
+  145deg,
+  #101f18,
+  #0a1510
+ );
+ border:1px solid rgba(72,238,145,.1);
+ border-radius:24px;
+ padding:17px;
+ margin-top:10px;
+}
+
+.loanTop{
+ display:flex;
+ align-items:center;
+ gap:11px;
+}
+
+.loanIcon{
+ width:45px;
+ height:45px;
+ border-radius:15px;
+ display:grid;
+ place-items:center;
+ background:#183126;
+ font-size:20px;
+}
+
+.loanInfo{
+ flex:1;
+}
+
+.loanName{
+ font-weight:900;
+ font-size:12px;
+}
+
+.loanMeta{
+ color:var(--muted);
+ font-size:8px;
+ margin-top:4px;
+}
+
+.loanPercent{
+ font-size:17px;
+ font-weight:950;
+ color:var(--primary);
+}
+
+.loanStats{
+ display:grid;
+ grid-template-columns:1fr 1fr 1fr;
+ gap:8px;
+ margin-top:17px;
+}
+
+.loanStat{
+ background:rgba(255,255,255,.035);
+ border-radius:12px;
+ padding:9px;
+}
+
+.loanStat small{
+ color:var(--muted);
+ font-size:7px;
+}
+
+.loanStat strong{
+ display:block;
+ font-size:9px;
+ margin-top:4px;
+}
+
+.emiButton{
+ margin-top:14px;
+ width:100%;
+ border:0;
+ border-radius:13px;
+ padding:11px;
+ background:var(--primary);
+ color:#031009;
+ font-size:9px;
+ font-weight:950;
+}
+
+/* BOTTOM NAV */
+
+.bottomNav{
+ position:fixed;
+ z-index:50;
+ left:50%;
+ bottom:0;
+ transform:translateX(-50%);
+ width:min(720px,100%);
+
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+
+ padding:
+ 8px
+ 5px
+ calc(8px + env(safe-area-inset-bottom));
+
+ background:rgba(6,14,10,.96);
+ backdrop-filter:blur(22px);
+
+ border-top:1px solid var(--border);
+}
+
+.navItem{
+ border:0;
+ background:none;
+ color:#6e8278;
+ font-size:7px;
+ font-weight:800;
+ padding:5px 2px;
+}
+
+.navItem span{
+ display:block;
+ font-size:18px;
+ margin-bottom:3px;
+}
+
+.navItem.active{
+ color:var(--primary);
+}
+
+/* FLOAT */
+
+.floating{
+ position:fixed;
+ z-index:60;
+
+ bottom:82px;
+ right:max(17px,calc((100vw - 720px)/2 + 17px));
+
+ width:56px;
+ height:56px;
+
+ border:0;
+ border-radius:18px;
+
+ background:var(--primary);
+ color:#031009;
+
+ font-size:27px;
+ font-weight:500;
+
+ box-shadow:
+ 0 12px 35px rgba(72,238,145,.2);
+}
+
+/* FORMS */
+
+.formGroup{
+ margin-bottom:13px;
+}
+
+.formLabel{
+ display:block;
+ color:var(--muted);
+ font-size:8px;
+ margin:0 0 6px 3px;
+}
+
+.input{
+ width:100%;
+ border:1px solid var(--border);
+ border-radius:14px;
+ background:#08140e;
+ color:white;
+ padding:13px;
+ outline:none;
+}
+
+.input:focus{
+ border-color:rgba(72,238,145,.45);
+}
+
+.primaryButton{
+ width:100%;
+ border:0;
+ border-radius:14px;
+ background:var(--primary);
+ color:#031009;
+ padding:14px;
+ font-size:10px;
+ font-weight:950;
+}
+
+.secondaryButton{
+ width:100%;
+ border:1px solid var(--border);
+ border-radius:14px;
+ background:var(--surface2);
+ color:white;
+ padding:13px;
+ font-size:10px;
+ font-weight:850;
+}
+
+/* SEARCH */
+
+.search{
+ width:100%;
+ border:1px solid var(--border);
+ border-radius:15px;
+ background:var(--surface);
+ color:white;
+ padding:13px;
+ outline:none;
+ margin-top:15px;
+}
+
+/* FILTER */
+
+.filters{
+ display:flex;
+ gap:7px;
+ overflow-x:auto;
+ padding:9px 0;
+}
+
+.filter{
+ white-space:nowrap;
+ border:1px solid var(--border);
+ background:var(--surface);
+ color:var(--muted);
+ border-radius:12px;
+ padding:9px 12px;
+ font-size:8px;
+}
+
+.filter.active{
+ background:var(--primary);
+ color:#031009;
+}
+
+/* MODAL */
+
+.modalBackground{
+ position:fixed;
+ z-index:100;
+ inset:0;
+ background:rgba(0,0,0,.76);
+ backdrop-filter:blur(8px);
+
+ display:flex;
+ align-items:flex-end;
+}
+
+.modal{
+ width:min(720px,100%);
+ max-height:94vh;
+ overflow:auto;
+
+ background:#0a1711;
+
+ border-radius:27px 27px 0 0;
+ border:1px solid var(--border);
+
+ padding:20px 16px 30px;
+
+ animation:modalIn .22s ease;
+}
+
+@keyframes modalIn{
+ from{
+  transform:translateY(30px);
+  opacity:.5;
+ }
+ to{
+  transform:none;
+  opacity:1;
+ }
+}
+
+.modalHeader{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:17px;
+}
+
+.modalHeader h2{
+ margin:0;
+ font-size:19px;
+}
+
+.close{
+ width:36px;
+ height:36px;
+ border:0;
+ border-radius:12px;
+ background:var(--surface2);
+ color:white;
+}
+
+/* SCANNER */
+
+.uploadBox{
+ border:1.5px dashed rgba(72,238,145,.35);
+ background:
+ radial-gradient(
+  circle at 50% 0%,
+  rgba(72,238,145,.12),
+  transparent 50%
+ ),
+ #09150f;
+
+ border-radius:25px;
+ padding:31px 18px;
+
+ text-align:center;
+}
+
+.uploadIcon{
+ width:70px;
+ height:70px;
+ margin:auto;
+
+ display:grid;
+ place-items:center;
+
+ border-radius:22px;
+
+ background:#143025;
+
+ font-size:31px;
+
+ box-shadow:
+ 0 10px 30px rgba(72,238,145,.08);
+}
+
+.uploadTitle{
+ margin-top:15px;
+ font-size:16px;
+ font-weight:950;
+}
+
+.uploadText{
+ color:var(--muted);
+ font-size:9px;
+ line-height:1.6;
+ margin:7px 0 17px;
+}
+
+.previewImage{
+ width:100%;
+ max-height:280px;
+ object-fit:contain;
+ border-radius:17px;
+ margin-top:15px;
+ background:#000;
+}
+
+/* CALENDAR */
+
+.calendarCard{
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:21px;
+ padding:14px;
+}
+
+.week{
+ display:grid;
+ grid-template-columns:repeat(7,1fr);
+ text-align:center;
+ color:var(--muted);
+ font-size:7px;
+ margin-bottom:7px;
+}
+
+.calendarGrid{
+ display:grid;
+ grid-template-columns:repeat(7,1fr);
+ gap:5px;
+}
+
+.day{
+ min-height:55px;
+ border-radius:10px;
+ background:#101e17;
+ padding:5px;
+ font-size:8px;
+}
+
+.day.hasMoney{
+ border:1px solid rgba(72,238,145,.28);
+}
+
+.dayMoney{
+ color:var(--primary);
+ font-size:6px;
+ margin-top:4px;
+}
+
+/* MORE MENU */
+
+.toolGrid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:9px;
+}
+
+.tool{
+ border:1px solid var(--border);
+ background:var(--surface);
+ border-radius:20px;
+ padding:16px;
+ text-align:left;
+ color:white;
+}
+
+.toolIcon{
+ font-size:25px;
+ margin-bottom:10px;
+}
+
+.toolTitle{
+ font-size:11px;
+ font-weight:900;
+}
+
+.toolDesc{
+ color:var(--muted);
+ font-size:8px;
+ margin-top:4px;
+}
+
+/* METRIC */
+
+.metric{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:12px 0;
+ border-bottom:1px solid var(--border);
+}
+
+.metric:last-child{
+ border-bottom:0;
+}
+
+.metric span{
+ color:var(--muted);
+ font-size:9px;
+}
+
+.metric strong{
+ font-size:10px;
+}
+
+/* EMPTY */
+
+.empty{
+ text-align:center;
+ padding:28px 12px;
+ color:var(--muted);
+ font-size:10px;
+}
+
+/* TOAST */
+
+.toast{
+ position:fixed;
+ z-index:300;
+ left:50%;
+ bottom:91px;
+
+ transform:
+ translate(-50%,20px);
+
+ opacity:0;
+
+ background:#ecfff4;
+ color:#06100c;
+
+ border-radius:14px;
+
+ padding:11px 16px;
+
+ font-size:9px;
+ font-weight:950;
+
+ transition:.25s;
+}
+
+.toast.show{
+ opacity:1;
+ transform:translate(-50%,0);
+}
+
+.muted{
+ color:var(--muted);
+}
+
+.green{
+ color:var(--primary);
+}
+
+.red{
+ color:var(--danger);
+}
+
+.yellow{
+ color:var(--warning);
+}
+
+.blue{
+ color:var(--blue);
+}
+
+@media(max-width:390px){
+
+ .heroMoney{
+  font-size:34px;
+ }
+
+ .pageTitle{
+  font-size:26px;
+ }
+
+ .quick{
+  font-size:7px;
+ }
+
+ .stats{
+  gap:6px;
+ }
+
+ .stat{
+  padding:11px 8px;
+ }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="topbar">
+
+ <div class="logoArea">
+
+  <div class="logo">₹</div>
+
+  <div>
+   <div class="brandTitle">Finora</div>
+   <div class="brandSub">SMART MONEY</div>
+  </div>
+
+ </div>
+
+ <button
+ class="headerButton"
+ onclick="openSettings()">
+ ⚙
+ </button>
+
+</header>
+
+<div id="screen"></div>
+
+<button
+ class="floating"
+ onclick="openTransaction()">
+ +
+</button>
+
+<nav class="bottomNav">
+
+ <button
+ class="navItem active"
+ data-nav="home"
+ onclick="navigate('home')">
+ <span>⌂</span>
+ Home
+ </button>
+
+ <button
+ class="navItem"
+ data-nav="money"
+ onclick="navigate('money')">
+ <span>₹</span>
+ Money
+ </button>
+
+ <button
+ class="navItem"
+ data-nav="scan"
+ onclick="navigate('scan')">
+ <span>▣</span>
+ Scan
+ </button>
+
+ <button
+ class="navItem"
+ data-nav="loans"
+ onclick="navigate('loans')">
+ <span>▤</span>
+ Loans
+ </button>
+
+ <button
+ class="navItem"
+ data-nav="more"
+ onclick="navigate('more')">
+ <span>•••</span>
+ More
+ </button>
+
+</nav>
+
+</div>
+
+<div id="modal"></div>
+<div id="toast" class="toast"></div>
+
+
+<script>
+
+/* =========================================
+   DATA
+========================================= */
+
+const STORAGE_KEY="FINORA_PLAYSTORE_V2";
+
+let data=JSON.parse(
+ localStorage.getItem(STORAGE_KEY)||"null"
+)||{
+
+ transactions:[],
+
+ accounts:[
+  {
+   id:"cash",
+   name:"Cash",
+   type:"Cash"
+  },
+  {
+   id:"bank",
+   name:"Bank",
+   type:"Bank"
+  },
+  {
+   id:"upi",
+   name:"UPI",
+   type:"UPI"
+  }
+ ],
+
+ goals:[],
+ budgets:[],
+ bills:[],
+ loans:[],
+
+ settings:{
+  currency:"₹"
+ }
+
+};
+
+let currentPage="home";
+let search="";
+let transactionFilter="all";
+
+
+function save(){
+
+ localStorage.setItem(
+  STORAGE_KEY,
+  JSON.stringify(data)
+ );
+
+}
+
+
+/* =========================================
+   HELPERS
+========================================= */
+
+function id(){
+
+ return Date.now()+"_"+Math.random()
+ .toString(36)
+ .slice(2);
+
+}
+
+
+function money(value){
+
+ return data.settings.currency+
+ Number(value||0)
+ .toLocaleString(
+  "en-IN",
+  {
+   minimumFractionDigits:2,
+   maximumFractionDigits:2
+  }
+ );
+
+}
+
+
+function escapeHTML(value){
+
+ return String(value??"")
+ .replaceAll("&","&amp;")
+ .replaceAll("<","&lt;")
+ .replaceAll(">","&gt;")
+ .replaceAll('"',"&quot;")
+ .replaceAll("'","&#039;");
+
+}
+
+
+function today(){
+
+ return new Date()
+ .toISOString()
+ .slice(0,10);
+
+}
+
+
+function icon(category){
+
+ const icons={
+
+  Food:"🍔",
+  Groceries:"🛒",
+  Transport:"🚗",
+  Bills:"💡",
+  Medical:"💊",
+  Education:"📚",
+  Shopping:"🛍️",
+  Entertainment:"🎮",
+  Travel:"✈️",
+  Business:"💼",
+  Investment:"📈",
+  Home:"🏠",
+  Salary:"💰",
+  Other:"💳"
+
+ };
+
+ return icons[category]||"💳";
+
+}
+
+
+function totals(){
+
+ let income=0;
+ let expense=0;
+
+ data.transactions.forEach(t=>{
+
+  if(t.type==="income")
+   income+=Number(t.amount);
+
+  else
+   expense+=Number(t.amount);
+
+ });
+
+ return{
+  income,
+  expense,
+  balance:income-expense
+ };
+
+}
+
+
+function toast(message){
+
+ const el=document.getElementById("toast");
+
+ el.textContent=message;
+
+ el.classList.add("show");
+
+ clearTimeout(window.toastTimer);
+
+ window.toastTimer=setTimeout(
+  ()=>el.classList.remove("show"),
+  1800
+ );
+
+}
+
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+function navigate(page){
+
+ currentPage=page;
+
+ document
+ .querySelectorAll(".navItem")
+ .forEach(item=>{
+  item.classList.toggle(
+   "active",
+   item.dataset.nav===page
+  );
+ });
+
+ render();
+
+ window.scrollTo({
+  top:0,
+  behavior:"smooth"
+ });
+
+}
+
+
+function render(){
+
+ const screen=document.getElementById("screen");
+
+ if(currentPage==="home")
+  screen.innerHTML=home();
+
+ if(currentPage==="money")
+  screen.innerHTML=moneyPage();
+
+ if(currentPage==="scan")
+  screen.innerHTML=scannerPage();
+
+ if(currentPage==="loans")
+  screen.innerHTML=loansPage();
+
+ if(currentPage==="more")
+  screen.innerHTML=morePage();
+
+ if(currentPage==="settings")
+  screen.innerHTML=settingsPage();
+
+ if(currentPage==="home")
+  drawChart();
+
+}
+
+
+/* =========================================
+   FINANCIAL HEALTH
+========================================= */
+
+function healthScore(){
+
+ const t=totals();
+
+ if(!t.income && !t.expense)
+  return 50;
+
+ let savings=
+ t.income
+ ?Math.max(0,(t.income-t.expense)/t.income*100)
+ :0;
+
+ let score=40+savings*.45;
+
+ if(data.goals.length)
+  score+=8;
+
+ if(data.budgets.length)
+  score+=8;
+
+ if(data.loans.length)
+  score+=4;
+
+ return Math.round(
+  Math.max(1,Math.min(99,score))
+ );
+
+}
+
+
+/* =========================================
+   SMART INSIGHT
+========================================= */
+
+function smartInsight(){
+
+ const t=totals();
+
+ if(!data.transactions.length)
+
+  return "Start by adding your income and expenses. Finora will turn your activity into useful money insights.";
+
+ if(t.expense>t.income)
+
+  return "Your recorded spending is currently higher than your recorded income. Review your largest categories.";
+
+ if(data.budgets.length){
+
+  for(const b of data.budgets){
+
+   const spent=data.transactions
+    .filter(x=>
+     x.type==="expense" &&
+     x.category===b.category
+    )
+    .reduce(
+     (s,x)=>s+Number(x.amount),
+     0
+    );
+
+   if(spent>b.limit)
+
+    return `Your ${b.category} budget has been exceeded. Consider reviewing recent ${b.category.toLowerCase()} spending.`;
+
+  }
+
+ }
+
+ const rate=
+ t.income
+ ?(t.income-t.expense)/t.income*100
+ :0;
+
+ if(rate>=30)
+
+  return `Your current recorded savings rate is ${rate.toFixed(0)}%. You're building a healthy gap between income and expenses.`;
+
+ return "Your money picture is developing. Add more transactions to unlock better personalized insights.";
+
+}
+
+
+/* =========================================
+   HOME
+========================================= */
+
+function home(){
+
+ const t=totals();
+ const score=healthScore();
+
+ const recent=[
+  ...data.transactions
+ ]
+ .sort(
+  (a,b)=>
+  new Date(b.date)-new Date(a.date)
+ )
+ .slice(0,5);
+
+ return`
+
+ <main class="page">
+
+  <div class="greeting">
+   ${new Date().toLocaleDateString(
+    "en-IN",
+    {weekday:"long",day:"numeric",month:"long"}
+   )}
+  </div>
+
+  <div class="pageTitle">
+   Your money.
+  </div>
+
+  <div class="pageSubtitle">
+   One simple place to understand it.
+  </div>
+
+
+  <div class="moneyHero">
+
+   <div class="heroLabel">
+    CURRENT BALANCE
+   </div>
+
+   <div class="heroMoney">
+    ${money(t.balance)}
+   </div>
+
+
+   <div class="heroRow">
+
+    <div class="health">
+
+     <div
+      class="healthCircle"
+      style="--score:${score}%">
+      <b>${score}</b>
+     </div>
+
+     <div class="healthText">
+      <strong>Financial Health</strong>
+      <span>
+       ${
+        score>=80
+        ?"Looking strong"
+        :score>=60
+        ?"On the right track"
+        :"Room to improve"
+       }
+      </span>
+     </div>
+
+    </div>
+
+   </div>
+
+
+   <div class="quickActions">
+
+    <button
+     class="quick primary"
+     onclick="openTransaction('expense')">
+     <span class="quickIcon">−</span>
+     Expense
+    </button>
+
+    <button
+     class="quick"
+     onclick="openTransaction('income')">
+     <span class="quickIcon">+</span>
+     Income
+    </button>
+
+    <button
+     class="quick"
+     onclick="openTransfer()">
+     <span class="quickIcon">⇄</span>
+     Transfer
+    </button>
+
+    <button
+     class="quick"
+     onclick="navigate('scan')">
+     <span class="quickIcon">▣</span>
+     Scan
+    </button>
+
+   </div>
+
+  </div>
+
+
+  <div class="stats">
+
+   <div class="stat">
+    <div class="statLabel">
+     INCOME
+    </div>
+    <strong
+     class="statValue green">
+     ${money(t.income)}
+    </strong>
+   </div>
+
+   <div class="stat">
+    <div class="statLabel">
+     SPENT
+    </div>
+    <strong
+     class="statValue red">
+     ${money(t.expense)}
+    </strong>
+   </div>
+
+   <div class="stat">
+    <div class="statLabel">
+     SAVED
+    </div>
+    <strong
+     class="statValue blue">
+     ${money(Math.max(0,t.income-t.expense))}
+    </strong>
+   </div>
+
+  </div>
+
+
+  <div class="section">
+   <div class="sectionTitle">
+    Money Intelligence
+   </div>
+  </div>
+
+
+  <div class="insight">
+
+   <div class="insightTop">
+
+    <div class="insightIcon">
+     ✦
+    </div>
+
+    <div>
+     <div class="insightTitle">
+      Finora Insight
+     </div>
+     <div class="insightSmall">
+      Based on your actual data
+     </div>
+    </div>
+
+   </div>
+
+   <p>
+    ${escapeHTML(smartInsight())}
+   </p>
+
+  </div>
+
+
+  <div class="section">
+
+   <div class="sectionTitle">
+    Weekly spending
+   </div>
+
+   <button
+    class="sectionAction"
+    onclick="navigate('money')">
+    ANALYTICS →
+   </button>
+
+  </div>
+
+
+  <div class="chartCard">
+   <div id="chart" class="chart"></div>
+  </div>
+
+
+  <div class="section">
+
+   <div class="sectionTitle">
+    Your goals
+   </div>
+
+   <button
+    class="sectionAction"
+    onclick="openGoal()">
+    + NEW GOAL
+   </button>
+
+  </div>
+
+
+  ${
+   data.goals.length
+   ?goalHTML(data.goals[0])
+   :`
+   <div class="goal">
+
+    <div class="goalTop">
+
+     <div class="goalIcon">
+      🎯
+     </div>
+
+     <div class="goalInfo">
+      <div class="goalName">
+       Start your first goal
+      </div>
+      <div class="goalAmount">
+       Save for something important
+      </div>
+     </div>
+
+    </div>
+
+   </div>
+   `
+  }
+
+
+  <div class="section">
+
+   <div class="sectionTitle">
+    Recent activity
+   </div>
+
+   <button
+    class="sectionAction"
+    onclick="navigate('money')">
+    VIEW ALL →
+   </button>
+
+  </div>
+
+
+  <div class="transactionCard">
+
+   ${
+    recent.length
+    ?recent
+     .map(transactionHTML)
+     .join("")
+    :`
+     <div class="empty">
+      Your first transaction will appear here.
+     </div>
+    `
+   }
+
+  </div>
+
+
+  ${
+   data.loans.length
+   ?`
+    <div class="section">
+     <div class="sectionTitle">
+      Loan progress
+     </div>
+     <button
+      class="sectionAction"
+      onclick="navigate('loans')">
+      MANAGE →
+     </button>
+    </div>
+
+    ${loanHTML(data.loans[0])}
+   `
+   :""
+  }
+
+ </main>
+
+ `;
+
+}
+
+
+/* =========================================
+   CHART
+========================================= */
+
+function drawChart(){
+
+ const chart=document.getElementById("chart");
+
+ if(!chart)return;
+
+ const values=[];
+
+ for(let i=6;i>=0;i--){
+
+  const d=new Date();
+
+  d.setDate(
+   d.getDate()-i
+  );
+
+  const date=d
+   .toISOString()
+   .slice(0,10);
+
+  const amount=data.transactions
+   .filter(t=>
+    t.date===date &&
+    t.type==="expense"
+   )
+   .reduce(
+    (s,t)=>s+Number(t.amount),
+    0
+   );
+
+  values.push({
+   label:d.toLocaleDateString(
+    "en-IN",
+    {weekday:"short"}
+   ).slice(0,2),
+   amount
+  });
+
+ }
+
+ const max=Math.max(
+  ...values.map(x=>x.amount),
+  1
+ );
+
+ chart.innerHTML=
+ values.map(v=>`
+
+  <div class="chartColumn">
+
+   <div
+    class="chartBar"
+    style="
+     height:
+     ${Math.max(
+      3,
+      v.amount/max*125
+     )}px">
+   </div>
+
+   <div class="chartLabel">
+    ${v.label}
+   </div>
+
+  </div>
+
+ `).join("");
+
+}
+
+
+/* =========================================
+   TRANSACTION
+========================================= */
+
+function transactionHTML(t){
+
+ return`
+
+ <div class="transaction">
+
+  <div class="transactionIcon">
+   ${icon(t.category)}
+  </div>
+
+  <div class="transactionInfo">
+
+   <div class="transactionName">
+    ${escapeHTML(t.title)}
+   </div>
+
+   <div class="transactionMeta">
+    ${escapeHTML(t.category)}
+    ·
+    ${escapeHTML(t.date)}
+    ${t.source==="scanner"?" · SCANNED":""}
+   </div>
+
+  </div>
+
+  <div
+   class="transactionAmount
+   ${t.type==="income"?"green":"red"}">
+
+   ${t.type==="income"?"+":"−"}
+   ${money(t.amount)}
+
+  </div>
+
+  <button
+   class="deleteButton"
+   onclick="deleteTransaction('${t.id}')">
+   ×
+  </button>
+
+ </div>
+
+ `;
+
+}
+
+
+function openTransaction(type="expense"){
+
+ showModal(`
+
+ <div class="modalHeader">
+
+  <h2>
+   ${type==="income"
+    ?"Add income"
+    :"Add expense"}
+  </h2>
+
+  <button
+   class="close"
+   onclick="closeModal()">
+   ×
+  </button>
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   AMOUNT
+  </label>
+
+  <input
+   id="amount"
+   class="input"
+   type="number"
+   inputmode="decimal"
+   placeholder="0.00">
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   NAME
+  </label>
+
+  <input
+   id="title"
+   class="input"
+   placeholder=
+   "${type==="income"
+    ?"Salary"
+    :"What did you spend on?"}">
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   CATEGORY
+  </label>
+
+  <select
+   id="category"
+   class="input">
+
+   ${categories(type)
+    .map(c=>`
+     <option>${c}</option>
+    `).join("")}
+
+  </select>
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   ACCOUNT
+  </label>
+
+  <select
+   id="account"
+   class="input">
+
+   ${data.accounts
+    .map(a=>`
+     <option>
+      ${escapeHTML(a.name)}
+     </option>
+    `).join("")}
+
+  </select>
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   DATE
+  </label>
+
+  <input
+   id="date"
+   class="input"
+   type="date"
+   value="${today()}">
+
+ </div>
+
+
+ <button
+  class="primaryButton"
+  onclick="saveTransaction('${type}')">
+
+  Save ${type==="income"
+   ?"Income"
+   :"Expense"}
+
+ </button>
+
+ `);
+
+}
+
+
+function categories(type){
+
+ if(type==="income")
+
+  return[
+   "Salary",
+   "Business",
+   "Investment",
+   "Other"
+  ];
+
+ return[
+  "Food",
+  "Groceries",
+  "Transport",
+  "Bills",
+  "Medical",
+  "Education",
+  "Shopping",
+  "Entertainment",
+  "Travel",
+  "Business",
+  "Home",
+  "Investment",
+  "Other"
+ ];
+
+}
+
+
+function saveTransaction(type){
+
+ const amount=
+ Number(
+  document.getElementById("amount").value
+ );
+
+ const title=
+ document.getElementById("title")
+ .value.trim();
+
+ if(!amount||amount<=0){
+
+  toast("Enter an amount");
+
+  return;
+
+ }
+
+ if(!title){
+
+  toast("Enter a name");
+
+  return;
+
+ }
+
+
+ data.transactions.push({
+
+  id:id(),
+
+  amount,
+
+  title,
+
+  category:
+   document.getElementById("category").value,
+
+  account:
+   document.getElementById("account").value,
+
+  date:
+   document.getElementById("date").value,
+
+  type,
+
+  source:"manual"
+
+ });
+
+ save();
+
+ closeModal();
+
+ toast("Saved ✓");
+
+ render();
+
+}
+
+
+function deleteTransaction(id){
+
+ if(!confirm("Delete this transaction?"))
+  return;
+
+ data.transactions=
+ data.transactions.filter(
+  x=>x.id!==id
+ );
+
+ save();
+
+ toast("Transaction deleted");
+
+ render();
+
+}
+
+
+/* =========================================
+   MONEY PAGE
+========================================= */
+
+function moneyPage(){
+
+ let list=[
+  ...data.transactions
+ ]
+ .sort(
+  (a,b)=>
+  new Date(b.date)-new Date(a.date)
+ );
+
+ if(transactionFilter==="income")
+  list=list.filter(x=>x.type==="income");
+
+ if(transactionFilter==="expense")
+  list=list.filter(x=>x.type==="expense");
+
+ if(search){
+
+  const q=search.toLowerCase();
+
+  list=list.filter(x=>
+   x.title.toLowerCase().includes(q)||
+   x.category.toLowerCase().includes(q)
+  );
+
+ }
+
+
+ const t=totals();
+
+ return`
+
+ <main class="page">
+
+  <div class="greeting">
+   MONEY
+  </div>
+
+  <div class="pageTitle">
+   Your activity
+  </div>
+
+  <div class="pageSubtitle">
+   Search, understand and control every transaction.
+  </div>
+
+
+  <div class="stats">
+
+   <div class="stat">
+    <div class="statLabel">
+     BALANCE
+    </div>
+    <strong class="statValue">
+     ${money(t.balance)}
+    </strong>
+   </div>
+
+   <div class="stat">
+    <div class="statLabel">
+     INCOME
+    </div>
+    <strong class="statValue green">
+     ${money(t.income)}
+    </strong>
+   </div>
+
+   <div class="stat">
+    <div class="statLabel">
+     SPENT
+    </div>
+    <strong class="statValue red">
+     ${money(t.expense)}
+    </strong>
+   </div>
+
+  </div>
+
+
+  <input
+   class="search"
+   placeholder="Search money activity..."
+   value="${escapeHTML(search)}"
+   oninput="
+    search=this.value;
+    render()
+   ">
+
+
+  <div class="filters">
+
+   <button
+    class="filter ${transactionFilter==="all"?"active":""}"
+    onclick="
+     transactionFilter='all';
+     render()
+    ">
+    All
+   </button>
+
+   <button
+    class="filter ${transactionFilter==="expense"?"active":""}"
+    onclick="
+     transactionFilter='expense';
+     render()
+    ">
+    Expenses
+   </button>
+
+   <button
+    class="filter ${transactionFilter==="income"?"active":""}"
+    onclick="
+     transactionFilter='income';
+     render()
+    ">
+    Income
+   </button>
+
+  </div>
+
+
+  <div class="section">
+   <div class="sectionTitle">
+    Transactions
+   </div>
+
+   <button
+    class="sectionAction"
+    onclick="openTransaction()">
+    + ADD
+   </button>
+  </div>
+
+
+  <div class="transactionCard">
+
+   ${
+    list.length
+    ?list.map(transactionHTML).join("")
+    :`
+     <div class="empty">
+      No transactions found.
+     </div>
+    `
+   }
+
+  </div>
+
+
+  <div class="section">
+   <div class="sectionTitle">
+    Spending by category
+   </div>
+  </div>
+
+  ${categoryAnalytics()}
+
+
+  <div class="section">
+   <div class="sectionTitle">
+    Money calendar
+   </div>
+  </div>
+
+  ${calendar()}
+
+ </main>
+
+ `;
+
+}
+
+
+function categoryAnalytics(){
+
+ const sums={};
+
+ data.transactions
+ .filter(t=>t.type==="expense")
+ .forEach(t=>{
+
+  sums[t.category]=
+   (sums[t.category]||0)+
+   Number(t.amount);
+
+ });
+
+ const entries=
+ Object.entries(sums)
+ .sort((a,b)=>b[1]-a[1]);
+
+ if(!entries.length)
+
+  return`
+   <div class="transactionCard">
+    <div class="empty">
+     Add expenses to see your spending pattern.
+    </div>
+   </div>
+  `;
+
+ const max=entries[0][1];
+
+ return`
+
+ <div class="transactionCard">
+
+ ${
+  entries.slice(0,8)
+  .map(e=>`
+
+   <div style="margin:12px 0">
+
+    <div class="metric">
+
+     <span>
+      ${icon(e[0])}
+      ${escapeHTML(e[0])}
+     </span>
+
+     <strong>
+      ${money(e[1])}
+     </strong>
+
+    </div>
+
+    <div class="progress">
+
+     <div
+      class="progressBar"
+      style="
+       width:${e[1]/max*100}%;
+      ">
+     </div>
+
+    </div>
+
+   </div>
+
+  `).join("")
+ }
+
+ </div>
+
+ `;
+
+}
+
+
+/* =========================================
+   CALENDAR
+========================================= */
+
+function calendar(){
+
+ const d=new Date();
+
+ const year=d.getFullYear();
+ const month=d.getMonth();
+
+ const first=
+ new Date(year,month,1)
+ .getDay();
+
+ const totalDays=
+ new Date(year,month+1,0)
+ .getDate();
+
+ let html=`
+
+ <div class="calendarCard">
+
+  <div class="metric">
+
+   <strong>
+    ${d.toLocaleDateString(
+     "en-IN",
+     {
+      month:"long",
+      year:"numeric"
+     }
+    )}
+   </strong>
+
+  </div>
+
+  <div class="week">
+
+   <span>Sun</span>
+   <span>Mon</span>
+   <span>Tue</span>
+   <span>Wed</span>
+   <span>Thu</span>
+   <span>Fri</span>
+   <span>Sat</span>
+
+  </div>
+
+  <div class="calendarGrid">
+ `;
+
+ for(let i=0;i<first;i++)
+  html+="<div></div>";
+
+ for(let day=1;day<=totalDays;day++){
+
+  const date=
+  `${year}-${String(month+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
+
+  const spent=
+  data.transactions
+  .filter(t=>
+   t.date===date &&
+   t.type==="expense"
+  )
+  .reduce(
+   (s,t)=>s+Number(t.amount),
+   0
+  );
+
+  html+=`
+
+   <div
+    class="day ${spent?"hasMoney":""}">
+
+    <strong>
+     ${day}
+    </strong>
+
+    ${
+     spent
+     ?`
+      <div class="dayMoney">
+       −${money(spent)}
+      </div>
+     `
+     :""
+    }
+
+   </div>
+
+  `;
+
+ }
+
+ html+=`
+  </div>
+ </div>
+ `;
+
+ return html;
+
+}
+
+
+/* =========================================
+   SCANNER
+========================================= */
+
+function scannerPage(){
+
+ return`
+
+ <main class="page">
+
+  <div class="greeting">
+   SMART SCANNER
+  </div>
+
+  <div class="pageTitle">
+   Drop a receipt.
+  </div>
+
+  <div class="pageSubtitle">
+   Finora turns a bill into a structured transaction.
+  </div>
+
+
+  <div class="section">
+   <div class="sectionTitle">
+    Receipt scanner
+   </div>
+  </div>
+
+
+  <div class="uploadBox">
+
+   <div class="uploadIcon">
+    ▣
+   </div>
+
+   <div class="uploadTitle">
+    Upload a receipt
+   </div>
+
+   <div class="uploadText">
+    Choose a clear photo of your bill or receipt.
+    Finora will read the visible text and suggest
+    the transaction details.
+   </div>
+
+   <input
+    id="receipt"
+    type="file"
+    accept="image/*"
+    style="display:none"
+    onchange="scanReceipt(this)"
+   >
+
+   <button
+    class="primaryButton"
+    onclick="
+     document
+      .getElementById('receipt')
+      .click()
+    ">
+    Choose Photo
+   </button>
+
+  </div>
+
+
+  <div id="scannerResult"></div>
+
+
+  <div class="section">
+   <div class="sectionTitle">
+    What Finora extracts
+   </div>
+  </div>
+
+
+  <div class="transactionCard">
+
+   <div class="metric">
+    <span>🏪 Merchant</span>
+    <strong>Detected</strong>
+   </div>
+
+   <div class="metric">
+    <span>💰 Total</span>
+    <strong>Detected</strong>
+   </div>
+
+   <div class="metric">
+    <span>📅 Date</span>
+    <strong>Detected</strong>
+   </div>
+
+   <div class="metric">
+    <span>🏷 Category</span>
+    <strong>Suggested</strong>
+   </div>
+
+  </div>
+
+
+  <div class="section">
+   <div class="sectionTitle">
+    Important
+   </div>
+  </div>
+
+  <div class="insight">
+
+   <div class="insightTop">
+
+    <div class="insightIcon">
+     ✓
+    </div>
+
+    <div>
+     <div class="insightTitle">
+      You stay in control
+     </div>
+
+     <div class="insightSmall">
+      OCR suggestions are editable
+     </div>
+    </div>
+
+   </div>
+
+   <p>
+    Finora won't automatically deduct a guessed
+    amount. Check the detected details first,
+    then confirm the expense.
+   </p>
+
+  </div>
+
+ </main>
+
+ `;
+
+}
+
+
+async function scanReceipt(input){
+
+ const file=input.files[0];
+
+ if(!file)return;
+
+ const result=
+ document.getElementById("scannerResult");
+
+ const imageURL=
+ URL.createObjectURL(file);
+
+ result.innerHTML=`
+
+ <div class="transactionCard" style="margin-top:12px">
+
+  <img
+   class="previewImage"
+   src="${imageURL}">
+
+  <div
+   style="
+    margin-top:14px;
+    font-size:10px;
+    font-weight:900"
+   id="ocrStatus">
+   Reading receipt...
+  </div>
+
+  <div
+   class="progress">
+   <div
+    id="ocrBar"
+    class="progressBar"
+    style="width:0%">
+   </div>
+  </div>
+
+ </div>
+
+ `;
+
+
+ try{
+
+  const resultOCR=
+  await Tesseract.recognize(
+   file,
+   "eng",
+   {
+    logger:m=>{
+
+     if(
+      m.status===
+      "recognizing text"
+     ){
+
+      const percent=
+       Math.round(
+        m.progress*100
+       );
+
+      const bar=
+       document.getElementById(
+        "ocrBar"
+       );
+
+      const status=
+       document.getElementById(
+        "ocrStatus"
+       );
+
+      if(bar)
+       bar.style.width=
+        percent+"%";
+
+      if(status)
+       status.textContent=
+        "Reading receipt... "+
+        percent+"%";
+
+     }
+
+    }
+   }
+  );
+
+
+  const text=
+   resultOCR.data.text;
+
+
+  const amount=
+   detectAmount(text);
+
+  const merchant=
+   detectMerchant(text);
+
+  const category=
+   detectCategory(text);
+
+  showScanResult(
+   text,
+   amount,
+   merchant,
+   category
+  );
+
+
+ }catch(error){
+
+  result.innerHTML=`
+
+   <div class="transactionCard">
+
+    <div class="empty">
+     Couldn't read this image.
+     <br><br>
+     Try a sharper or brighter photo.
+    </div>
+
+   </div>
+
+  `;
+
+ }
+
+}
+
+
+function detectAmount(text){
+
+ const cleaned=
+ text.replaceAll(",","");
+
+ const patterns=[
+  /(?:total|amount payable|grand total|net amount|bill total)[^\d]{0,20}(\d+(?:\.\d{1,2})?)/gi,
+  /₹\s*(\d+(?:\.\d{1,2})?)/gi,
+  /(?:rs|inr)\.?\s*(\d+(?:\.\d{1,2})?)/gi
+ ];
+
+ let candidates=[];
+
+ patterns.forEach(pattern=>{
+
+  let match;
+
+  while(
+   (match=pattern.exec(cleaned))
+  ){
+
+   const n=
+    Number(match[1]);
+
+   if(n>0&&n<10000000)
+    candidates.push(n);
+
+  }
+
+ });
+
+ if(candidates.length)
+  return candidates[0];
+
+
+ const all=
+ cleaned.match(
+  /\b\d+(?:\.\d{1,2})?\b/g
+ )||[];
+
+ const nums=
+ all
+ .map(Number)
+ .filter(
+  x=>x>10&&x<10000000
+ );
+
+ return nums.length
+  ?Math.max(...nums)
+  :0;
+
+}
+
+
+function detectMerchant(text){
+
+ const lines=
+ text.split("\n")
+ .map(x=>x.trim())
+ .filter(
+  x=>x.length>=3
+ );
+
+ if(!lines.length)
+  return"Receipt";
+
+ return lines[0]
+  .replace(/[^\w\s&.-]/g,"")
+  .slice(0,40)
+  ||"Receipt";
+
+}
+
+
+function detectCategory(text){
+
+ const t=text.toLowerCase();
+
+ if(
+  /restaurant|cafe|pizza|burger|food|dhaba|bakery/.test(t)
+ )
+  return"Food";
+
+ if(
+  /supermarket|grocery|mart|grocer|vegetable/.test(t)
+ )
+  return"Groceries";
+
+ if(
+  /pharmacy|medical|hospital|clinic|medicine/.test(t)
+ )
+  return"Medical";
+
+ if(
+  /petrol|fuel|diesel|uber|ola/.test(t)
+ )
+  return"Transport";
+
+ if(
+  /electricity|water bill|internet|airtel|jio|recharge/.test(t)
+ )
+  return"Bills";
+
+ if(
+  /school|college|book|education|tuition/.test(t)
+ )
+  return"Education";
+
+ if(
+  /hotel|flight|airways|travel/.test(t)
+ )
+  return"Travel";
+
+ if(
+  /shirt|shoe|clothing|fashion|shopping/.test(t)
+ )
+  return"Shopping";
+
+ return"Other";
+
+}
+
+
+function showScanResult(
+ text,
+ amount,
+ merchant,
+ category
+){
+
+ const result=
+ document.getElementById(
+  "scannerResult"
+ );
+
+ result.innerHTML=`
+
+ <div class="section">
+  <div class="sectionTitle">
+   Review before saving
+  </div>
+ </div>
+
+
+ <div class="transactionCard">
+
+  <div
+   style="
+    padding:13px 0;
+    color:var(--primary);
+    font-size:10px;
+    font-weight:900">
+   ✓ Receipt processed
+  </div>
+
+
+  <div class="formGroup">
+
+   <label class="formLabel">
+    MERCHANT
+   </label>
+
+   <input
+    id="scanMerchant"
+    class="input"
+    value="${escapeHTML(merchant)}">
+
+  </div>
+
+
+  <div class="formGroup">
+
+   <label class="formLabel">
+    AMOUNT
+   </label>
+
+   <input
+    id="scanAmount"
+    class="input"
+    type="number"
+    value="${amount||""}">
+
+  </div>
+
+
+  <div class="formGroup">
+
+   <label class="formLabel">
+    CATEGORY
+   </label>
+
+   <select
+    id="scanCategory"
+    class="input">
+
+    ${categories("expense")
+     .map(c=>`
+      <option
+       ${c===category?"selected":""}>
+       ${c}
+      </option>
+     `).join("")}
+
+   </select>
+
+  </div>
+
+
+  <div class="formGroup">
+
+   <label class="formLabel">
+    ACCOUNT
+   </label>
+
+   <select
+    id="scanAccount"
+    class="input">
+
+    ${data.accounts
+     .map(a=>`
+      <option>
+       ${escapeHTML(a.name)}
+      </option>
+     `).join("")}
+
+   </select>
+
+  </div>
+
+
+  <div class="formGroup">
+
+   <label class="formLabel">
+    DATE
+   </label>
+
+   <input
+    id="scanDate"
+    class="input"
+    type="date"
+    value="${today()}">
+
+  </div>
+
+
+  <button
+   class="primaryButton"
+   onclick="confirmScan()">
+
+   Confirm expense · Deduct money
+
+  </button>
+
+ </div>
+
+ `;
+
+}
+
+
+function confirmScan(){
+
+ const amount=
+ Number(
+  document.getElementById(
+   "scanAmount"
+  ).value
+ );
+
+ if(!amount||amount<=0){
+
+  toast("Check the detected amount");
+
+  return;
+
+ }
+
+
+ data.transactions.push({
+
+  id:id(),
+
+  amount,
+
+  title:
+   document.getElementById(
+    "scanMerchant"
+   ).value||"Receipt",
+
+  category:
+   document.getElementById(
+    "scanCategory"
+   ).value,
+
+  account:
+   document.getElementById(
+    "scanAccount"
+   ).value,
+
+  date:
+   document.getElementById(
+    "scanDate"
+   ).value,
+
+  type:"expense",
+
+  source:"scanner"
+
+ });
+
+ save();
+
+ toast("Receipt saved ✓");
+
+ navigate("home");
+
+}
+
+
+/* =========================================
+   LOANS
+========================================= */
+
+function loansPage(){
+
+ return`
+
+ <main class="page">
+
+  <div class="greeting">
+   LOAN CONTROL
+  </div>
+
+  <div class="pageTitle">
+   Debt, simplified.
+  </div>
+
+  <div class="pageSubtitle">
+   Track EMI payments and see exactly how much you've cleared.
+  </div>
+
+
+  <button
+   class="primaryButton"
+   style="margin-top:18px"
+   onclick="openLoan()">
+
+   + Add Loan
+
+  </button>
+
+
+  ${
+   data.loans.length
+   ?data.loans
+    .map(loanHTML)
+    .join("")
+   :`
+    <div class="loanCard">
+
+     <div class="empty">
+
+      🏦
+      <br><br>
+
+      No loans added yet.
+
+      <br>
+
+      Add a loan to start tracking
+      principal, EMI and repayment progress.
+
+     </div>
+
+    </div>
+   `
+  }
+
+ </main>
+
+ `;
+
+}
+
+
+function loanHTML(loan){
+
+ const paid=
+  Number(loan.paid||0);
+
+ const total=
+  Number(loan.totalPayable||loan.principal);
+
+ const percent=
+  total
+  ?Math.min(
+   100,
+   paid/total*100
+  )
+  :0;
+
+ const remaining=
+  Math.max(
+   0,
+   total-paid
+  );
+
+ return`
+
+ <div class="loanCard">
+
+  <div class="loanTop">
+
+   <div class="loanIcon">
+    🏦
+   </div>
+
+   <div class="loanInfo">
+
+    <div class="loanName">
+     ${escapeHTML(loan.name)}
+    </div>
+
+    <div class="loanMeta">
+     ${loan.rate}% interest ·
+     ${loan.tenure} months
+    </div>
+
+   </div>
+
+   <div class="loanPercent">
+    ${percent.toFixed(0)}%
+   </div>
+
+  </div>
+
+
+  <div class="progress">
+
+   <div
+    class="progressBar"
+    style="width:${percent}%">
+   </div>
+
+  </div>
+
+
+  <div class="loanStats">
+
+   <div class="loanStat">
+
+    <small>
+     EMI
+    </small>
+
+    <strong>
+     ${money(loan.emi)}
+    </strong>
+
+   </div>
+
+
+   <div class="loanStat">
+
+    <small>
+     PAID
+    </small>
+
+    <strong class="green">
+     ${money(paid)}
+    </strong>
+
+   </div>
+
+
+   <div class="loanStat">
+
+    <small>
+     REMAINING
+    </small>
+
+    <strong>
+     ${money(remaining)}
+    </strong>
+
+   </div>
+
+  </div>
+
+
+  <button
+   class="emiButton"
+   onclick="payEMI('${loan.id}')">
+
+   Pay EMI · ${money(loan.emi)}
+
+  </button>
+
+
+  <button
+   class="secondaryButton"
+   style="margin-top:7px"
+   onclick="loanDetails('${loan.id}')">
+
+   View repayment details
+
+  </button>
+
+ </div>
+
+ `;
+
+}
+
+
+function openLoan(){
+
+ showModal(`
+
+ <div class="modalHeader">
+
+  <h2>Add a loan</h2>
+
+  <button
+   class="close"
+   onclick="closeModal()">
+   ×
+  </button>
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   LOAN NAME
+  </label>
+
+  <input
+   id="loanName"
+   class="input"
+   placeholder="Home Loan / Education Loan">
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   PRINCIPAL
+  </label>
+
+  <input
+   id="loanPrincipal"
+   class="input"
+   type="number"
+   placeholder="500000">
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   ANNUAL INTEREST %
+  </label>
+
+  <input
+   id="loanRate"
+   class="input"
+   type="number"
+   step=".01"
+   placeholder="8.5">
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   TENURE — MONTHS
+  </label>
+
+  <input
+   id="loanTenure"
+   class="input"
+   type="number"
+   placeholder="60">
+
+ </div>
+
+
+ <button
+  class="primaryButton"
+  onclick="saveLoan()">
+
+  Calculate & Add Loan
+
+ </button>
+
+ `);
+
+}
+
+
+function saveLoan(){
+
+ const name=
+ document.getElementById(
+  "loanName"
+ ).value.trim();
+
+ const principal=
+ Number(
+  document.getElementById(
+   "loanPrincipal"
+  ).value
+ );
+
+ const rate=
+ Number(
+  document.getElementById(
+   "loanRate"
+  ).value
+ );
+
+ const tenure=
+ Number(
+  document.getElementById(
+   "loanTenure"
+  ).value
+ );
+
+ if(
+  !name||
+  !principal||
+  !tenure
+ ){
+
+  toast("Complete the loan details");
+
+  return;
+
+ }
+
+
+ const monthlyRate=
+  rate/12/100;
+
+ let emi;
+
+ if(monthlyRate===0){
+
+  emi=
+   principal/tenure;
+
+ }else{
+
+  emi=
+   principal*
+   monthlyRate*
+   Math.pow(
+    1+monthlyRate,
+    tenure
+   )/
+   (
+    Math.pow(
+     1+monthlyRate,
+     tenure
+    )-1
+   );
+
+ }
+
+
+ const totalPayable=
+  emi*tenure;
+
+
+ data.loans.push({
+
+  id:id(),
+
+  name,
+
+  principal,
+
+  rate,
+
+  tenure,
+
+  emi,
+
+  totalPayable,
+
+  paid:0,
+
+  payments:[]
+
+ });
+
+
+ save();
+
+ closeModal();
+
+ toast("Loan added ✓");
+
+ navigate("loans");
+
+}
+
+
+/*
+ THIS IS THE IMPORTANT PART:
+
+ Every EMI payment changes "paid".
+
+ Example:
+
+ total = ₹10,00,000
+ paid = ₹8,00,000
+
+ progress =
+ 800000 / 1000000 * 100
+ = 80%
+
+ After another payment:
+
+ paid = ₹8,40,000
+
+ progress =
+ 840000 / 1000000 * 100
+ = 84%
+
+ So the percentage is REAL DATA,
+ not a fixed animation.
+*/
+
+
+function payEMI(id){
+
+ const loan=
+ data.loans.find(
+  x=>x.id===id
+ );
+
+ if(!loan)return;
+
+
+ const amount=
+ Number(
+  prompt(
+   `Enter EMI payment amount\nSuggested: ${money(loan.emi)}`
+  )
+ );
+
+
+ if(!amount||amount<=0)
+  return;
+
+
+ loan.paid=
+ Math.min(
+  loan.totalPayable,
+  loan.paid+amount
+ );
+
+
+ loan.payments.push({
+
+  id:id(),
+
+  amount,
+
+  date:today()
+
+ });
+
+
+ /*
+ OPTIONAL:
+ Create an expense transaction
+ so the EMI appears in the main
+ money section and calendar.
+ */
+
+ data.transactions.push({
+
+  id:id(),
+
+  amount,
+
+  title:
+   `${loan.name} — EMI`,
+
+  category:"Bills",
+
+  account:
+   data.accounts[0]?.name||
+   "Cash",
+
+  date:today(),
+
+  type:"expense",
+
+  source:"loan"
+
+ });
+
+
+ save();
+
+ toast(
+  "EMI recorded ✓ "+
+  Math.round(
+   loan.paid/
+   loan.totalPayable*100
+  )+
+  "% paid"
+ );
+
+ render();
+
+}
+
+
+function loanDetails(id){
+
+ const loan=
+ data.loans.find(
+  x=>x.id===id
+ );
+
+ if(!loan)return;
+
+
+ const percent=
+ loan.paid/
+ loan.totalPayable*100;
+
+
+ showModal(`
+
+ <div class="modalHeader">
+
+  <h2>
+   ${escapeHTML(loan.name)}
+  </h2>
+
+  <button
+   class="close"
+   onclick="closeModal()">
+   ×
+  </button>
+
+ </div>
+
+
+ <div class="loanCard">
+
+  <div style="
+   font-size:32px;
+   font-weight:950">
+
+   ${percent.toFixed(1)}%
+
+  </div>
+
+  <div class="loanMeta">
+   of total repayment cleared
+  </div>
+
+
+  <div class="progress">
+
+   <div
+    class="progressBar"
+    style="width:${Math.min(100,percent)}%">
+   </div>
+
+  </div>
+
+
+  <div class="loanStats">
+
+   <div class="loanStat">
+    <small>PRINCIPAL</small>
+    <strong>
+     ${money(loan.principal)}
+    </strong>
+   </div>
+
+   <div class="loanStat">
+    <small>PAID</small>
+    <strong class="green">
+     ${money(loan.paid)}
+    </strong>
+   </div>
+
+   <div class="loanStat">
+    <small>LEFT</small>
+    <strong>
+     ${money(
+      Math.max(
+       0,
+       loan.totalPayable-
+       loan.paid
+      )
+     )}
+    </strong>
+   </div>
+
+  </div>
+
+ </div>
+
+
+ <div class="section">
+  <div class="sectionTitle">
+   Payment history
+  </div>
+ </div>
+
+
+ <div class="transactionCard">
+
+ ${
+  loan.payments.length
+  ?[...loan.payments]
+   .reverse()
+   .map(p=>`
+
+    <div class="metric">
+
+     <span>
+      EMI · ${escapeHTML(p.date)}
+     </span>
+
+     <strong class="green">
+      ${money(p.amount)}
+     </strong>
+
+    </div>
+
+   `).join("")
+  :`
+   <div class="empty">
+    No EMI payments recorded yet.
+   </div>
+  `
+ }
+
+ </div>
+
+ `);
+
+}
+
+
+/* =========================================
+   MORE
+========================================= */
+
+function morePage(){
+
+ return`
+
+ <main class="page">
+
+  <div class="greeting">
+   TOOLS
+  </div>
+
+  <div class="pageTitle">
+   Money toolkit.
+  </div>
+
+  <div class="pageSubtitle">
+   Useful tools that work with your data.
+  </div>
+
+
+  <div class="toolGrid" style="margin-top:18px">
+
+   <button
+    class="tool"
+    onclick="openBudget()">
+
+    <div class="toolIcon">
+     📊
+    </div>
+
+    <div class="toolTitle">
+     Budgets
+    </div>
+
+    <div class="toolDesc">
+     Set spending limits.
+    </div>
+
+   </button>
+
+
+   <button
+    class="tool"
+    onclick="openBill()">
+
+    <div class="toolIcon">
+     🧾
+    </div>
+
+    <div class="toolTitle">
+     Bills
+    </div>
+
+    <div class="toolDesc">
+     Track due payments.
+    </div>
+
+   </button>
+
+
+   <button
+    class="tool"
+    onclick="openGoal()">
+
+    <div class="toolIcon">
+     🎯
+    </div>
+
+    <div class="toolTitle">
+     Goals
+    </div>
+
+    <div class="toolDesc">
+     Build savings targets.
+    </div>
+
+   </button>
+
+
+   <button
+    class="tool"
+    onclick="openForecast()">
+
+    <div class="toolIcon">
+     🔮
+    </div>
+
+    <div class="toolTitle">
+     Forecast
+    </div>
+
+    <div class="toolDesc">
+     Project future cash.
+    </div>
+
+   </button>
+
+
+   <button
+    class="tool"
+    onclick="openCalculator()">
+
+    <div class="toolIcon">
+     🧮
+    </div>
+
+    <div class="toolTitle">
+     Money Lab
+    </div>
+
+    <div class="toolDesc">
+     Investment calculator.
+    </div>
+
+   </button>
+
+
+   <button
+    class="tool"
+    onclick="openAccounts()">
+
+    <div class="toolIcon">
+     🏦
+    </div>
+
+    <div class="toolTitle">
+     Accounts
+    </div>
+
+    <div class="toolDesc">
+     Bank, cash & UPI.
+    </div>
+
+   </button>
+
+  </div>
+
+
+  <div class="section">
+   <div class="sectionTitle">
+    Upcoming bills
+   </div>
+
+   <button
+    class="sectionAction"
+    onclick="openBill()">
+    + ADD
+   </button>
+  </div>
+
+
+  ${billsHTML()}
+
+
+  <div class="section">
+   <div class="sectionTitle">
+    Budgets
+   </div>
+  </div>
+
+
+  ${budgetsHTML()}
+
+ </main>
+
+ `;
+
+}
+
+
+/* =========================================
+   GOALS
+========================================= */
+
+function goalHTML(g){
+
+ const percent=
+ g.target
+ ?Math.min(
+  100,
+  g.saved/g.target*100
+ )
+ :0;
+
+ return`
+
+ <div class="goal">
+
+  <div class="goalTop">
+
+   <div class="goalIcon">
+    🎯
+   </div>
+
+   <div class="goalInfo">
+
+    <div class="goalName">
+     ${escapeHTML(g.name)}
+    </div>
+
+    <div class="goalAmount">
+     ${money(g.saved)}
+     /
+     ${money(g.target)}
+    </div>
+
+   </div>
+
+   <div class="goalPercent">
+    ${percent.toFixed(0)}%
+   </div>
+
+  </div>
+
+
+  <div class="progress">
+
+   <div
+    class="progressBar"
+    style="width:${percent}%">
+   </div>
+
+  </div>
+
+
+  <button
+   class="secondaryButton"
+   style="margin-top:12px"
+   onclick="addGoalMoney('${g.id}')">
+
+   Add savings
+
+  </button>
+
+ </div>
+
+ `;
+
+}
+
+
+function openGoal(){
+
+ showModal(`
+
+ <div class="modalHeader">
+
+  <h2>New savings goal</h2>
+
+  <button
+   class="close"
+   onclick="closeModal()">
+   ×
+  </button>
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   GOAL NAME
+  </label>
+
+  <input
+   id="goalName"
+   class="input"
+   placeholder="New Laptop">
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   TARGET
+  </label>
+
+  <input
+   id="goalTarget"
+   class="input"
+   type="number"
+   placeholder="60000">
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   ALREADY SAVED
+  </label>
+
+  <input
+   id="goalSaved"
+   class="input"
+   type="number"
+   placeholder="0">
+
+ </div>
+
+
+ <button
+  class="primaryButton"
+  onclick="saveGoal()">
+
+  Create goal
+
+ </button>
+
+ `);
+
+}
+
+
+function saveGoal(){
+
+ const name=
+ document.getElementById(
+  "goalName"
+ ).value.trim();
+
+ const target=
+ Number(
+  document.getElementById(
+   "goalTarget"
+  ).value
+ );
+
+ const saved=
+ Number(
+  document.getElementById(
+   "goalSaved"
+  ).value
+ )||0;
+
+
+ if(!name||!target){
+
+  toast("Enter goal details");
+
+  return;
+
+ }
+
+
+ data.goals.push({
+
+  id:id(),
+
+  name,
+
+  target,
+
+  saved
+
+ });
+
+ save();
+
+ closeModal();
+
+ toast("Goal created ✓");
+
+ render();
+
+}
+
+
+function addGoalMoney(goalId){
+
+ const amount=
+ Number(
+  prompt(
+   "How much are you adding?"
+  )
+ );
+
+ if(!amount||amount<=0)
+  return;
+
+
+ const goal=
+ data.goals.find(
+  x=>x.id===goalId
+ );
+
+ if(!goal)return;
+
+ goal.saved+=amount;
+
+ save();
+
+ toast("Goal updated ✓");
+
+ render();
+
+}
+
+
+/* =========================================
+   BUDGET
+========================================= */
+
+function openBudget(){
+
+ showModal(`
+
+ <div class="modalHeader">
+
+  <h2>New budget</h2>
+
+  <button
+   class="close"
+   onclick="closeModal()">
+   ×
+  </button>
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   CATEGORY
+  </label>
+
+  <select
+   id="budgetCategory"
+   class="input">
+
+   ${categories("expense")
+    .map(c=>`
+     <option>${c}</option>
+    `).join("")}
+
+  </select>
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   MONTHLY LIMIT
+  </label>
+
+  <input
+   id="budgetLimit"
+   class="input"
+   type="number"
+   placeholder="5000">
+
+ </div>
+
+
+ <button
+  class="primaryButton"
+  onclick="saveBudget()">
+
+  Create budget
+
+ </button>
+
+ `);
+
+}
+
+
+function saveBudget(){
+
+ const category=
+ document.getElementById(
+  "budgetCategory"
+ ).value;
+
+ const limit=
+ Number(
+  document.getElementById(
+   "budgetLimit"
+  ).value
+ );
+
+ if(!limit){
+
+  toast("Enter a limit");
+
+  return;
+
+ }
+
+
+ data.budgets.push({
+  id:id(),
+  category,
+  limit
+ });
+
+ save();
+
+ closeModal();
+
+ toast("Budget created ✓");
+
+ render();
+
+}
+
+
+function budgetsHTML(){
+
+ if(!data.budgets.length)
+
+  return`
+   <div class="transactionCard">
+    <div class="empty">
+     No budgets created yet.
+    </div>
+   </div>
+  `;
+
+
+ return data.budgets.map(b=>{
+
+  const spent=
+  data.transactions
+  .filter(t=>
+   t.type==="expense" &&
+   t.category===b.category
+  )
+  .reduce(
+   (s,t)=>s+Number(t.amount),
+   0
+  );
+
+  const percent=
+  Math.min(
+   100,
+   spent/b.limit*100
+  );
+
+  return`
+
+  <div class="transactionCard"
+   style="margin-top:9px;padding:15px">
+
+   <div class="metric">
+
+    <span>
+     ${icon(b.category)}
+     ${escapeHTML(b.category)}
+    </span>
+
+    <strong
+     class="${spent>b.limit?"red":"green"}">
+
+     ${money(spent)}
+     /
+     ${money(b.limit)}
+
+    </strong>
+
+   </div>
+
+   <div class="progress">
+
+    <div
+     class="progressBar"
+     style="
+      width:${percent}%;
+      background:
+      ${spent>b.limit
+       ?"var(--danger)"
+       :"linear-gradient(90deg,var(--primary-dark),var(--primary))"}
+     ">
+    </div>
+
+   </div>
+
+  </div>
+
+  `;
+
+ }).join("");
+
+}
+
+
+/* =========================================
+   BILLS
+========================================= */
+
+function openBill(){
+
+ showModal(`
+
+ <div class="modalHeader">
+
+  <h2>Add bill</h2>
+
+  <button
+   class="close"
+   onclick="closeModal()">
+   ×
+  </button>
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   BILL
+  </label>
+
+  <input
+   id="billName"
+   class="input"
+   placeholder="Electricity">
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   AMOUNT
+  </label>
+
+  <input
+   id="billAmount"
+   class="input"
+   type="number"
+   placeholder="1500">
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   DUE DATE
+  </label>
+
+  <input
+   id="billDate"
+   class="input"
+   type="date">
+
+ </div>
+
+
+ <button
+  class="primaryButton"
+  onclick="saveBill()">
+
+  Add bill
+
+ </button>
+
+ `);
+
+}
+
+
+function saveBill(){
+
+ const name=
+ document.getElementById(
+  "billName"
+ ).value.trim();
+
+ const amount=
+ Number(
+  document.getElementById(
+   "billAmount"
+  ).value
+ );
+
+ const date=
+ document.getElementById(
+  "billDate"
+ ).value;
+
+
+ if(!name||!amount||!date){
+
+  toast("Complete bill details");
+
+  return;
+
+ }
+
+
+ data.bills.push({
+  id:id(),
+  name,
+  amount,
+  date
+ });
+
+ save();
+
+ closeModal();
+
+ toast("Bill added ✓");
+
+ render();
+
+}
+
+
+function billsHTML(){
+
+ if(!data.bills.length)
+
+  return`
+   <div class="transactionCard">
+    <div class="empty">
+     No bills added yet.
+    </div>
+   </div>
+  `;
+
+
+ return data.bills.map(b=>`
+
+ <div class="transactionCard"
+  style="margin-top:9px;padding:15px">
+
+  <div class="metric">
+
+   <span>
+    🧾
+    ${escapeHTML(b.name)}
+   </span>
+
+   <strong class="yellow">
+    ${money(b.amount)}
+   </strong>
+
+  </div>
+
+  <div
+   class="muted"
+   style="font-size:8px">
+
+   Due ${escapeHTML(b.date)}
+
+  </div>
+
+ </div>
+
+ `).join("");
+
+}
+
+
+/* =========================================
+   FORECAST
+========================================= */
+
+function openForecast(){
+
+ const t=totals();
+
+ const monthly=
+  t.income-t.expense;
+
+ let rows="";
+
+ for(let i=1;i<=6;i++){
+
+  rows+=`
+
+   <div class="metric">
+
+    <span>
+     Month ${i}
+    </span>
+
+    <strong>
+     ${money(
+      t.balance+
+      monthly*i
+     )}
+    </strong>
+
+   </div>
+
+  `;
+
+ }
+
+
+ showModal(`
+
+ <div class="modalHeader">
+
+  <h2>Cash-flow forecast</h2>
+
+  <button
+   class="close"
+   onclick="closeModal()">
+   ×
+  </button>
+
+ </div>
+
+
+ <div class="insight">
+
+  <div class="insightTitle">
+   Current monthly cash flow
+  </div>
+
+  <div
+   style="
+    font-size:27px;
+    font-weight:950;
+    margin-top:7px">
+
+   ${money(monthly)}
+
+  </div>
+
+  <div class="insightSmall">
+   Based on recorded income minus expenses.
+  </div>
+
+ </div>
+
+
+ <div class="section">
+  <div class="sectionTitle">
+   Next 6 months
+  </div>
+ </div>
+
+
+ ${rows}
+
+ `);
+
+}
+
+
+/* =========================================
+   CALCULATOR
+========================================= */
+
+function openCalculator(){
+
+ showModal(`
+
+ <div class="modalHeader">
+
+  <h2>Money Lab</h2>
+
+  <button
+   class="close"
+   onclick="closeModal()">
+   ×
+  </button>
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   STARTING MONEY
+  </label>
+
+  <input
+   id="calcP"
+   class="input"
+   type="number"
+   placeholder="10000">
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   MONTHLY ADDITION
+  </label>
+
+  <input
+   id="calcM"
+   class="input"
+   type="number"
+   placeholder="3000">
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   ESTIMATED ANNUAL RETURN %
+  </label>
+
+  <input
+   id="calcR"
+   class="input"
+   type="number"
+   placeholder="8">
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   YEARS
+  </label>
+
+  <input
+   id="calcY"
+   class="input"
+   type="number"
+   placeholder="5">
+
+ </div>
+
+
+ <button
+  class="primaryButton"
+  onclick="calculateInvestment()">
+
+  Calculate
+
+ </button>
+
+
+ <div id="calcResult"></div>
+
+ `);
+
+}
+
+
+function calculateInvestment(){
+
+ const P=
+ Number(
+  document.getElementById("calcP").value
+ )||0;
+
+ const M=
+ Number(
+  document.getElementById("calcM").value
+ )||0;
+
+ const annual=
+ Number(
+  document.getElementById("calcR").value
+ )||0;
+
+ const years=
+ Number(
+  document.getElementById("calcY").value
+ )||0;
+
+ const rate=
+ annual/100/12;
+
+ const months=
+ years*12;
+
+ let future;
+
+ if(rate===0){
+
+  future=P+M*months;
+
+ }else{
+
+  future=
+   P*Math.pow(
+    1+rate,
+    months
+   )
+   +
+   M*
+   (
+    (Math.pow(
+     1+rate,
+     months
+    )-1)/rate
+   );
+
+ }
+
+
+ const invested=
+ P+M*months;
+
+ const growth=
+ future-invested;
+
+
+ document.getElementById(
+  "calcResult"
+ ).innerHTML=`
+
+ <div class="transactionCard"
+  style="margin-top:14px">
+
+  <div class="metric">
+   <span>Projected value</span>
+   <strong class="green">
+    ${money(future)}
+   </strong>
+  </div>
+
+  <div class="metric">
+   <span>Total contributed</span>
+   <strong>
+    ${money(invested)}
+   </strong>
+  </div>
+
+  <div class="metric">
+   <span>Estimated growth</span>
+   <strong class="blue">
+    ${money(growth)}
+   </strong>
+  </div>
+
+ </div>
+
+ `;
+
+}
+
+
+/* =========================================
+   ACCOUNTS
+========================================= */
+
+function openAccounts(){
+
+ showModal(`
+
+ <div class="modalHeader">
+
+  <h2>Accounts</h2>
+
+  <button
+   class="close"
+   onclick="closeModal()">
+   ×
+  </button>
+
+ </div>
+
+
+ ${
+  data.accounts.map(a=>`
+
+   <div class="transactionCard"
+    style="margin-top:8px;padding:15px">
+
+    <div class="metric">
+
+     <span>
+      ${escapeHTML(a.name)}
+     </span>
+
+     <strong>
+      ${money(accountBalance(a.name))}
+     </strong>
+
+    </div>
+
+    <div class="muted"
+     style="font-size:8px">
+
+     ${escapeHTML(a.type)}
+
+    </div>
+
+   </div>
+
+  `).join("")
+ }
+
+
+ <button
+  class="primaryButton"
+  style="margin-top:12px"
+  onclick="addAccount()">
+
+  + Add account
+
+ </button>
+
+ `);
+
+}
+
+
+function accountBalance(name){
+
+ return data.transactions
+ .filter(t=>t.account===name)
+ .reduce(
+  (sum,t)=>
+   sum+
+   (t.type==="income"
+    ?Number(t.amount)
+    :-Number(t.amount)),
+  0
+ );
+
+}
+
+
+function addAccount(){
+
+ showModal(`
+
+ <div class="modalHeader">
+
+  <h2>New account</h2>
+
+  <button
+   class="close"
+   onclick="closeModal()">
+   ×
+  </button>
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   ACCOUNT NAME
+  </label>
+
+  <input
+   id="accountName"
+   class="input"
+   placeholder="HDFC Bank">
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   TYPE
+  </label>
+
+  <select
+   id="accountType"
+   class="input">
+
+   <option>Bank</option>
+   <option>Cash</option>
+   <option>UPI</option>
+   <option>Credit Card</option>
+   <option>Investment</option>
+
+  </select>
+
+ </div>
+
+
+ <button
+  class="primaryButton"
+  onclick="saveAccount()">
+
+  Add account
+
+ </button>
+
+ `);
+
+}
+
+
+function saveAccount(){
+
+ const name=
+ document.getElementById(
+  "accountName"
+ ).value.trim();
+
+ const type=
+ document.getElementById(
+  "accountType"
+ ).value;
+
+ if(!name){
+
+  toast("Enter account name");
+
+  return;
+
+ }
+
+
+ data.accounts.push({
+  id:id(),
+  name,
+  type
+ });
+
+ save();
+
+ closeModal();
+
+ toast("Account added ✓");
+
+ render();
+
+}
+
+
+/* =========================================
+   TRANSFER
+========================================= */
+
+function openTransfer(){
+
+ if(data.accounts.length<2){
+
+  toast("Add another account first");
+
+  return;
+
+ }
+
+
+ showModal(`
+
+ <div class="modalHeader">
+
+  <h2>Transfer money</h2>
+
+  <button
+   class="close"
+   onclick="closeModal()">
+   ×
+  </button>
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   AMOUNT
+  </label>
+
+  <input
+   id="transferAmount"
+   class="input"
+   type="number">
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   FROM
+  </label>
+
+  <select
+   id="transferFrom"
+   class="input">
+
+   ${data.accounts
+    .map(a=>`
+     <option>
+      ${escapeHTML(a.name)}
+     </option>
+    `).join("")}
+
+  </select>
+
+ </div>
+
+
+ <div class="formGroup">
+
+  <label class="formLabel">
+   TO
+  </label>
+
+  <select
+   id="transferTo"
+   class="input">
+
+   ${data.accounts
+    .map(a=>`
+     <option>
+      ${escapeHTML(a.name)}
+     </option>
+    `).join("")}
+
+  </select>
+
+ </div>
+
+
+ <button
+  class="primaryButton"
+  onclick="saveTransfer()">
+
+  Transfer
+
+ </button>
+
+ `);
+
+}
+
+
+function saveTransfer(){
+
+ const amount=
+ Number(
+  document.getElementById(
+   "transferAmount"
+  ).value
+ );
+
+ const from=
+ document.getElementById(
+  "transferFrom"
+ ).value;
+
+ const to=
+ document.getElementById(
+  "transferTo"
+ ).value;
+
+ if(!amount||from===to){
+
+  toast("Check transfer details");
+
+  return;
+
+ }
+
+
+ data.transactions.push({
+
+  id:id(),
+
+  amount,
+
+  title:`Transfer to ${to}`,
+
+  category:"Other",
+
+  account:from,
+
+  date:today(),
+
+  type:"expense",
+
+  source:"transfer"
+
+ });
+
+
+ data.transactions.push({
+
+  id:id(),
+
+  amount,
+
+  title:`Transfer from ${from}`,
+
+  category:"Other",
+
+  account:to,
+
+  date:today(),
+
+  type:"income",
+
+  source:"transfer"
+
+ });
+
+
+ save();
+
+ closeModal();
+
+ toast("Transfer completed ✓");
+
+ render();
+
+}
+
+
+/* =========================================
+   SETTINGS
+========================================= */
+
+function openSettings(){
+
+ currentPage="settings";
+
+ document
+ .querySelectorAll(".navItem")
+ .forEach(x=>
+  x.classList.remove("active")
+ );
+
+ render();
+
+}
+
+
+function settingsPage(){
+
+ return`
+
+ <main class="page">
+
+  <div class="greeting">
+   SETTINGS
+  </div>
+
+  <div class="pageTitle">
+   Finora setup.
+  </div>
+
+  <div class="pageSubtitle">
+   Your data stays in this browser.
+  </div>
+
+
+  <div class="section">
+   <div class="sectionTitle">
+    Data
+   </div>
+  </div>
+
+
+  <div class="transactionCard">
+
+   <div class="metric">
+
+    <span>
+     Transactions
+    </span>
+
+    <strong>
+     ${data.transactions.length}
+    </strong>
+
+   </div>
+
+   <div class="metric">
+
+    <span>
+     Goals
+    </span>
+
+    <strong>
+     ${data.goals.length}
+    </strong>
+
+   </div>
+
+   <div class="metric">
+
+    <span>
+     Loans
+    </span>
+
+    <strong>
+     ${data.loans.length}
+    </strong>
+
+   </div>
+
+  </div>
+
+
+  <div class="section">
+   <div class="sectionTitle">
+    Backup
+   </div>
+  </div>
+
+
+  <button
+   class="primaryButton"
+   onclick="backup()">
+
+   Export backup
+
+  </button>
+
+
+  <div style="height:8px"></div>
+
+
+  <input
+   id="restore"
+   type="file"
+   accept=".json"
+   style="display:none"
+   onchange="restoreBackup(this)">
+
+
+  <button
+   class="secondaryButton"
+   onclick="
+    document
+     .getElementById('restore')
+     .click()
+   ">
+
+   Import backup
+
+  </button>
+
+
+  <div class="section">
+   <div class="sectionTitle">
+    Danger zone
+   </div>
+  </div>
+
+
+  <button
+   class="secondaryButton"
+   onclick="resetAll()">
+
+   Reset all data
+
+  </button>
+
+ </main>
+
+ `;
+
+}
+
+
+/* =========================================
+   BACKUP
+========================================= */
+
+function backup(){
+
+ const blob=
+ new Blob(
+  [
+   JSON.stringify(
+    data,
+    null,
+    2
+   )
+  ],
+  {
+   type:"application/json"
+  }
+ );
+
+ const url=
+ URL.createObjectURL(blob);
+
+ const a=
+ document.createElement("a");
+
+ a.href=url;
+
+ a.download=
+ "finora-backup.json";
+
+ a.click();
+
+ URL.revokeObjectURL(url);
+
+ toast("Backup exported ✓");
+
+}
+
+
+function restoreBackup(input){
+
+ const file=input.files[0];
+
+ if(!file)return;
+
+ const reader=
+ new FileReader();
+
+ reader.onload=e=>{
+
+  try{
+
+   const imported=
+   JSON.parse(
+    e.target.result
+   );
+
+   if(
+    !imported.transactions||
+    !imported.accounts
+   ){
+
+    toast("Invalid backup");
+
+    return;
+
+   }
+
+   data=imported;
+
+   save();
+
+   toast("Backup restored ✓");
+
+   render();
+
+  }catch{
+
+   toast("Could not restore backup");
+
+  }
+
+ };
+
+ reader.readAsText(file);
+
+}
+
+
+function resetAll(){
+
+ if(
+  !confirm(
+   "Delete all Finora data?"
+  )
+ )
+  return;
+
+ localStorage.removeItem(
+  STORAGE_KEY
+ );
+
+ location.reload();
+
+}
+
+
+/* =========================================
+   MODAL
+========================================= */
+
+function showModal(html){
+
+ document.getElementById(
+  "modal"
+ ).innerHTML=`
+
+ <div
+  class="modalBackground"
+  onclick="modalOutside(event)">
+
+  <div class="modal">
+   ${html}
+  </div>
+
+ </div>
+
+ `;
+
+}
+
+
+function closeModal(){
+
+ document.getElementById(
+  "modal"
+ ).innerHTML="";
+
+}
+
+
+function modalOutside(event){
+
+ if(
+  event.target.classList
+  .contains("modalBackground")
+ )
+  closeModal();
+
+}
+
+
+/* =========================================
+   START
+========================================= */
+
+render();
+
+</script>
+
+</body>
+</html>
